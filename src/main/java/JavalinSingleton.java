@@ -23,7 +23,10 @@ public class JavalinSingleton {
         app.post("/echo", ctx -> {
             
             //implement logic here
-                
+            String json_string = ctx.body();
+            Song song = om.readValue(json_string, Song.class);
+
+            ctx.json(song);
         });
 
         /**
@@ -36,6 +39,11 @@ public class JavalinSingleton {
         app.post("/changeartisttobeatles", ctx -> {
 
             //implement logic here
+            String update_json = ctx.body();
+            Song update_song = om.readValue(update_json, Song.class);
+            update_song.setArtistName("Beatles");
+
+            ctx.json(update_song);
                
         });
 

@@ -75,7 +75,7 @@ app.post("/user", ctx ->{
         String jsonString=ctx.body();
 
         //utilize jackson to convert the json string to a user object
-        ObjectMapper om=new ObjectMapper();
+        ObjectMapper om = new ObjectMapper();
         User user=om.readValue(jsonString,User.class);
 
         //change the last name
